@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Custom website design, website redesign, and website maintenance for small businesses and personal brands. Websites from €200, with optional maintenance from €20/month." />
+  <meta name="theme-color" content="#111111" />
+  <title>Studio — Custom Websites from €200</title>
+  <style>
+    :root {
+      --bg: #fbfbf8;
+      --surface: rgba(255,255,255,0.82);
+      --surface-strong: #ffffff;
+      --text: #111111;
+      --muted: #676767;
+      --line: rgba(17,17,17,0.12);
+      --line-strong: rgba(17,17,17,0.18);
+      --accent: #111111;
+      --accent-soft: #f0efeb;
+      --shadow: 0 16px 50px rgba(17, 17, 17, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(0,0,0,0.03), transparent 28%),
+        radial-gradient(circle at top right, rgba(0,0,0,0.025), transparent 20%),
+        var(--bg);
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      z-index: 9999;
+    }
+    .skip-link:focus { left: 16px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(251, 251, 248, 0.82);
+      border-bottom: 1px solid rgba(17,17,17,0.06);
+    }
+
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.72);
+      box-shadow: 0 8px 24px rgba(17,17,17,0.05);
+    }
+    .brand-mark span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--text);
+      display: block;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .nav-toggle:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+    .nav-toggle span {
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      position: relative;
+      display: block;
+      border-radius: 999px;
+    }
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 999px;
+      transition: transform .2s ease, top .2s ease;
+    }
+    .nav-toggle span::before { top: -6px; }
+    .nav-toggle span::after { top: 6px; }
+
+    nav.primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 10px 6px;
+      transition: color .2s ease, transform .2s ease;
+      position: relative;
+    }
+    .nav-link:hover,
+    .nav-link.active { color: var(--text); }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      height: 1px;
+      background: var(--text);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+      opacity: .55;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after { transform: scaleX(1); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.9);
+    }
+    .lang-switcher button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .lang-switcher button:hover { transform: translateY(-1px); }
+    .lang-switcher button.active {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+      box-shadow: 0 8px 18px rgba(17,17,17,0.04);
+      white-space: nowrap;
+    }
+    .button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(17,17,17,0.28);
+      box-shadow: var(--shadow);
+    }
+    .button.primary {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .button.ghost {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .page {
+      display: none;
+      animation: fadeUp .45s ease both;
+    }
+    .page.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      padding: 72px 0 34px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 7vw, 6.4rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      margin: 0 0 20px;
+      max-width: 11ch;
+    }
+    .hero-copy p {
+      max-width: 60ch;
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-panel {
+      align-self: stretch;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,255,255,0.72));
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+    .panel-card {
+      border-radius: 20px;
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      padding: 18px;
+    }
+    .panel-card strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+    .panel-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.76);
+      border: 1px solid var(--line);
+    }
+    .stat .num {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .stat .label { color: var(--muted); font-size: 0.88rem; }
+
+    .section {
+      padding: 50px 0;
+    }
+    .section.tight { padding-top: 34px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .section-head .intro {
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: -0.04em;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.02;
+      margin: 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.84);
+      box-shadow: 0 10px 30px rgba(17,17,17,0.04);
+      padding: 22px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      min-height: 100%;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: rgba(17,17,17,0.18);
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .muted { color: var(--muted); }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.86);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--text);
+      opacity: 0.6;
+    }
+
+    .pricing-grid .price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pricing-grid .amount {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    .pricing-grid .term {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(17,17,17,0.98), rgba(33,33,33,0.98));
+      color: #fff;
+      border-color: rgba(255,255,255,0.08);
+    }
+    .price-card.featured p, .price-card.featured li, .price-card.featured .muted, .price-card.featured .term { color: rgba(255,255,255,0.78); }
+    .price-card.featured .button { background: #fff; color: #111; border-color: #fff; }
+    .price-card.featured .pill { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.12); }
+    .price-card.featured .pill::before { background: #fff; }
+
+    .steps {
+      counter-reset: step;
+    }
+    .step-card h3::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-family: Inter, sans-serif;
+    }
+    .case-media {
+      border-radius: 18px;
+      aspect-ratio: 16 / 10;
+      background:
+        linear-gradient(135deg, rgba(17,17,17,0.05), transparent),
+        linear-gradient(180deg, #fff, #f3f2ee);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    .case-media::before,
+    .case-media::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(17,17,17,0.06);
+      filter: blur(2px);
+    }
+    .case-media::before { width: 46%; height: 14%; top: 18%; left: 8%; }
+    .case-media::after { width: 64%; height: 10%; top: 46%; left: 8%; }
+    .case-mark {
+      font-family: Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -0.04em;
+      color: rgba(17,17,17,0.8);
+      position: relative;
+      z-index: 1;
+    }
+    .tag {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    blockquote {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--text);
+    }
+    blockquote p { margin: 0 0 14px; }
+    .quote-meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .faq details {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.88);
+      padding: 18px 20px;
+    }
+    .faq details + details { margin-top: 12px; }
+    .faq summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 600;
+      outline: none;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "+";
+      float: right;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .faq details[open] summary::after { content: "–"; }
+    .faq .answer {
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .cta-band {
+      border-radius: 30px;
+      padding: 34px;
+      background: linear-gradient(180deg, rgba(17,17,17,0.98), rgba(30,30,30,0.98));
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+    }
+    .cta-band p { color: rgba(255,255,255,0.78); max-width: 60ch; }
+    .cta-band .button.primary { background: #fff; color: #111; border-color: #fff; }
+    .cta-band .button.ghost { color: #fff; border-color: rgba(255,255,255,0.16); }
+
+    .page-intro {
+      padding: 40px 0 24px;
+      border-bottom: 1px solid rgba(17,17,17,0.08);
+      margin-bottom: 30px;
+    }
+    .page-intro p {
+      max-width: 70ch;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+    form {
+      display: grid;
+      gap: 14px;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field { display: grid; gap: 8px; }
+    label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.92);
+      padding: 13px 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(17,17,17,0.35);
+      box-shadow: 0 0 0 4px rgba(17,17,17,0.05);
+    }
+    textarea { min-height: 150px; resize: vertical; }
+
+    .footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid rgba(17,17,17,0.08);
+      margin-top: 56px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--text); }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.78);
+      color: var(--muted);
+      transition: transform .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .social-links a:hover {
+      transform: translateY(-1px);
+      color: var(--text);
+      border-color: var(--line-strong);
+    }
+
+    .legal-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .legal-columns .card h3 { margin-bottom: 10px; }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hidden-netlify-form {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      height: 0;
+      width: 0;
+      overflow: hidden;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .contact-wrap, .grid-4, .grid-3, .grid-2, .legal-columns { grid-template-columns: 1fr 1fr; }
+      .section-head { flex-direction: column; align-items: start; }
+    }
+    @media (max-width: 860px) {
+      .nav-toggle { display: inline-flex; }
+      nav.primary-nav {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 78px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px;
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,0.98);
+        box-shadow: var(--shadow);
+      }
+      nav.primary-nav.open { display: flex; }
+      .nav-link { padding: 12px 10px; border-radius: 14px; }
+      .nav-link::after { display: none; }
+      .header-inner { position: relative; }
+      .header-actions { gap: 8px; }
+      .hero-grid, .contact-wrap, .grid-4, .grid-3, .grid-2, .legal-columns, .field-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 52px; }
+      h1 { max-width: 12ch; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(calc(100% - 22px), var(--max)); }
+      .hero { padding-top: 38px; }
+      .section { padding: 38px 0; }
+      .cta-band { padding: 24px; border-radius: 24px; }
+      .stat-row { grid-template-columns: 1fr; }
+      .lang-switcher button { padding: 7px 8px; }
+      .button { min-height: 44px; padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span id="brand-name">Studio</span>
+      </a>
+
+      <div class="nav-wrap">
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+        <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation"></nav>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="tablist" aria-label="Language switcher">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+          <button type="button" data-lang="ca" aria-pressed="false">CA</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+        <a class="button primary" href="#/contact" id="headerCta">Get a quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"></main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand" style="margin-bottom:8px;">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span id="footer-brand">Studio</span>
+        </div>
+        <div class="small-note" id="footer-note">Minimal websites for businesses that want to look sharper online.</div>
+      </div>
+      <div class="footer-links" id="footerLinks"></div>
+      <div class="social-links" id="socialLinks"></div>
+    </div>
+  </footer>
+
+  <!-- Static form block for Netlify detection -->
+  <form name="contact" method="POST" data-netlify="true" class="hidden-netlify-form" aria-hidden="true">
+    <input type="hidden" name="form-name" value="contact" />
+    <input type="text" name="name" />
+    <input type="email" name="email" />
+    <input type="text" name="business" />
+    <input type="text" name="budget" />
+    <input type="text" name="projectType" />
+    <textarea name="message"></textarea>
+  </form>
+
+  <script>
+    const SITE = {
+      brand: "Atelier North",
+      socials: [
+        { label: "Instagram", href: "https://instagram.com/" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/" },
+        { label: "Behance", href: "https://www.behance.net/" }
+      ],
+      routes: ["home", "services", "portfolio", "pricing", "about", "faq", "contact", "legal", "privacy"],
+      content: {
+        en: {
+          meta: { title: "Atelier North — Custom Websites from €200", description: "Minimal, premium web design for small businesses and personal brands. Custom websites from €200, plus optional maintenance from €20/month." },
+          nav: { home: "Home", services: "Services", portfolio: "Portfolio", pricing: "Pricing", about: "About", faq: "FAQ", contact: "Contact", quote: "Get a quote" },
+          footer: { note: "Minimal websites for businesses that want to look sharper online.", legal: "Legal notice", privacy: "Privacy policy" },
+          common: {
+            intro: "Custom websites, redesigns, and maintenance for brands that want a clean, premium online presence.",
+            learnMore: "Learn more",
+            startProject: "Start your project",
+            viewPricing: "View pricing",
+            requestQuote: "Request a quote",
+            from200: "from €200",
+            monthly20: "€20/month",
+            custom: "Custom design",
+            mobile: "Mobile-friendly",
+            seo: "SEO-ready",
+            fast: "Fast delivery"
+          },
+          home: {
+            eyebrow: "Boutique web design",
+            title: "Custom websites from €200",
+            subtitle: "A premium, minimalist website for your business — thoughtfully designed, mobile-friendly, SEO-ready, and built to make you look more professional online.",
+            cta1: "Get a quote",
+            cta2: "See pricing",
+            trustTitle: "Why clients choose this approach",
+            servicesTitle: "Services",
+            pricingTitle: "Pricing",
+            processTitle: "How it works",
+            portfolioTitle: "Portfolio / case studies",
+            chooseTitle: "Why choose me",
+            testimonialsTitle: "Testimonials",
+            faqTitle: "FAQ",
+            finalCtaTitle: "Ready for a website that feels considered?",
+            finalCtaText: "Whether you need a brand-new website or a sharper redesign, I help small businesses launch with clarity, calm, and a premium finish.",
+            finalCtaButton: "Get a quote",
+            finalCtaSecondary: "Explore services",
+            trust: ["Custom design", "Mobile-friendly", "SEO-ready", "Fast delivery"],
+            services: [
+              { title: "Custom website design", text: "A tailored website built around your brand, your audience, and the action you want visitors to take." },
+              { title: "Website redesign", text: "Refresh an older site with a cleaner structure, better visuals, and a more polished user experience." },
+              { title: "Maintenance on demand", text: "Pay only when you need updates, fixes, or small improvements — no monthly commitment." },
+              { title: "Monthly maintenance", text: "Ongoing support, updates, and peace of mind for a simple €20/month plan." }
+            ],
+            pricing: [
+              {
+                name: "One-time website",
+                price: "€200",
+                note: "One-time",
+                badge: "Best for getting started",
+                points: ["Custom homepage structure", "Essential pages and contact section", "Mobile-responsive layout", "Basic SEO setup", "One round of refinements"]
+              },
+              {
+                name: "Maintenance plan",
+                price: "€20",
+                note: "per month",
+                badge: "Best for ongoing support",
+                featured: true,
+                points: ["Small updates and content changes", "Fixes and light improvements", "Priority response", "Peace of mind for busy founders", "Easy to cancel or pause"]
+              }
+            ],
+            process: [
+              { title: "Discovery", text: "We define the goal, style, pages, and content needs so the project starts with clarity." },
+              { title: "Design", text: "I create a clean visual direction with generous spacing, elegant typography, and a premium feel." },
+              { title: "Build", text: "Your website is developed carefully for responsive behaviour, speed, and easy future edits." },
+              { title: "Review", text: "We refine details together until the final version feels polished and ready to publish." },
+              { title: "Support", text: "After launch, you can keep things updated with on-demand help or a monthly plan." }
+            ],
+            caseStudies: [
+              { name: "Luma Studio", tag: "Brand identity & booking", text: "A minimalist site for a creative studio that needed clearer services, stronger credibility, and easier enquiries." },
+              { name: "Marea Clinic", tag: "Small business website", text: "A calm, premium redesign that improved trust, simplified navigation, and made key treatments easier to find." },
+              { name: "North Atelier", tag: "Personal brand", text: "A refined one-page site for a consultant who wanted a sharper online presence without ongoing overhead." }
+            ],
+            why: [
+              "Small-business friendly pricing without looking cheap.",
+              "Clean systems and structure that make future edits easier.",
+              "A direct, founder-to-founder process with less noise and more clarity.",
+              "Design that feels editorial, modern, and intentionally restrained."
+            ],
+            testimonials: [
+              { quote: "The site feels much more premium now. It looks like a brand that has been established for years, not weeks.", author: "Sophie L.", role: "Founder, independent studio" },
+              { quote: "I needed a redesign that felt calm and professional. The result is simple, elegant, and easy for clients to use.", author: "Marc R.", role: "Consultant" },
+              { quote: "Clear communication, fast delivery, and a website that finally matches the quality of the work I do.", author: "Anna B.", role: "Coach & personal brand" }
+            ],
+            faqs: [
+              { q: "What is included in the €200 website?", a: "A custom small-business website with a clean design, mobile-friendly layout, essential pages, basic SEO setup, and a contact section. The scope can be adjusted if your project needs something more specific." },
+              { q: "What does the €20/month plan include?", a: "The maintenance plan covers small updates, minor fixes, and light content changes. It is ideal when you want ongoing help without hiring a full-time agency or committing to a bigger retainer." },
+              { q: "Can I request changes without a monthly plan?", a: "Yes. You can book punctual maintenance whenever you need it. That option is ideal if your updates are occasional rather than monthly." },
+              { q: "How long does a website take?", a: "Most small websites are completed in a short, focused timeframe once the content and direction are clear. The exact timing depends on scope and feedback speed." },
+              { q: "Can you redesign my existing website?", a: "Yes. I offer website redesigns for businesses that already have a site but want a cleaner structure, stronger visuals, and a more professional finish." }
+            ],
+            finalCta: { title: "A simple website can still feel premium.", text: "If you are ready to upgrade your online presence with a custom website design or a smart website redesign, I would love to hear about your project.", button: "Get a quote", secondary: "Contact me" }
+          },
+          pages: {
+            services: {
+              title: "Services built for clarity, quality, and conversion.",
+              intro: "From custom website design to website maintenance, each service is designed to help small businesses and personal brands look more professional online.",
+              items: [
+                { title: "Custom website design", text: "A tailored website built from scratch around your goals, your audience, and your brand tone." },
+                { title: "Website redesign", text: "A visual and structural refresh for websites that no longer reflect the quality of the business." },
+                { title: "Maintenance on demand", text: "Need edits, fixes, or updates once in a while? You can request support only when needed." },
+                { title: "Monthly maintenance", text: "A simple €20/month plan for ongoing support, updates, and small improvements." },
+                { title: "Best for small businesses and personal brands", text: "Ideal for founders, consultants, studios, and independent professionals who want a premium website without a large agency budget." }
+              ]
+            },
+            pricing: {
+              title: "Pricing that stays clear and accessible.",
+              intro: "Choose between a one-time website and a monthly maintenance plan. Hosting, domain, and extra features can be quoted separately depending on your setup.",
+              note: "Hosting, domain registration, third-party tools, and extra features are quoted separately when needed.",
+              compareTitle: "Two simple ways to work together",
+              options: [
+                { title: "One-time website", price: "€200", label: "One payment", bullets: ["Custom website design", "Small-business friendly", "No monthly fee", "Punctual maintenance when needed"] },
+                { title: "Maintenance plan", price: "€20/month", label: "Ongoing support", bullets: ["Small updates and changes", "Priority help", "Peace of mind", "Easy to manage each month"] }
+              ]
+            },
+            about: {
+              title: "A founder story grounded in calm, thoughtful design.",
+              intro: "I build websites for people who care about how their business is perceived online — not because they want something flashy, but because they want something clear, credible, and well made.",
+              story: [
+                "I started building websites because I kept seeing good businesses held back by sites that felt dated, cluttered, or hard to trust.",
+                "My work focuses on the essentials: clean structure, elegant typography, simple navigation, and messaging that feels confident without being loud.",
+                "I like helping a small business look like it is already established — even if it is still in its early stage. That shift can change how people respond before a first call even happens.",
+                "The process is deliberately personal, straightforward, and practical. Less agency theatre, more good decisions."
+              ]
+            },
+            faq: { title: "Frequently asked questions", intro: "A few quick answers before we start.", note: "Still unsure? Send a message and I will reply with the details that fit your project best." },
+            contact: { title: "Tell me about your project.", intro: "Share what you need, your budget, and the kind of website you want. I will reply with a clear next step and an honest recommendation.", email: "hello@ateliernorth.com", cta: "Friendly, clear, and easy to start.", socialsTitle: "Or find me here" },
+            legal: {
+              title: "Legal notice",
+              intro: "This page is a clean placeholder for your legal notice. Replace it with your actual business details, tax information, and company registration data before publishing.",
+              content: ["Business name, address, legal entity, and registration details belong here.", "Add your VAT / tax information, editorial responsibility, and any jurisdiction-specific legal text."]
+            },
+            privacy: {
+              title: "Privacy policy",
+              intro: "This page is a clean placeholder for your privacy policy. Replace it with your actual policy before launch so visitors can understand how their data is handled.",
+              content: ["Explain what data you collect, why you collect it, how long you store it, and who can access it.", "Include your contact details for privacy requests and a simple explanation of cookie usage if relevant."]
+            }
+          }
+        },
+        es: {
+          meta: { title: "Atelier North — Páginas web a medida desde 200 €", description: "Diseño web minimalista y premium para pequeños negocios y marcas personales. Webs a medida desde 200 €, con mantenimiento opcional desde 20 €/mes." },
+          nav: { home: "Inicio", services: "Servicios", portfolio: "Portfolio", pricing: "Precios", about: "Sobre mí", faq: "FAQ", contact: "Contacto", quote: "Pide presupuesto" },
+          footer: { note: "Webs minimalistas para negocios que quieren verse más profesionales online.", legal: "Aviso legal", privacy: "Política de privacidad" },
+          common: {
+            intro: "Diseño web a medida, rediseños y mantenimiento para marcas que quieren una presencia online limpia y premium.",
+            learnMore: "Saber más",
+            startProject: "Empezar proyecto",
+            viewPricing: "Ver precios",
+            requestQuote: "Pedir presupuesto",
+            from200: "desde 200 €",
+            monthly20: "20 €/mes",
+            custom: "Diseño a medida",
+            mobile: "Adaptado a móvil",
+            seo: "Preparado para SEO",
+            fast: "Entrega rápida"
+          },
+          home: {
+            eyebrow: "Diseño web boutique",
+            title: "Webs a medida desde 200 €",
+            subtitle: "Una web minimalista y premium para tu negocio, diseñada con criterio, adaptada a móvil, preparada para SEO y pensada para que proyectes más profesionalidad online.",
+            cta1: "Pide presupuesto",
+            cta2: "Ver precios",
+            trustTitle: "Por qué los clientes eligen este enfoque",
+            servicesTitle: "Servicios",
+            pricingTitle: "Precios",
+            processTitle: "Cómo funciona",
+            portfolioTitle: "Portfolio / casos de estudio",
+            chooseTitle: "Por qué trabajar conmigo",
+            testimonialsTitle: "Testimonios",
+            faqTitle: "FAQ",
+            finalCtaTitle: "¿Listo para una web que se sienta cuidada?",
+            finalCtaText: "Tanto si necesitas una web nueva como un rediseño más claro, te ayudo a lanzar con calma, claridad y un acabado premium.",
+            finalCtaButton: "Pide presupuesto",
+            finalCtaSecondary: "Explorar servicios",
+            trust: ["Diseño a medida", "Adaptado a móvil", "Preparado para SEO", "Entrega rápida"],
+            services: [
+              { title: "Diseño web a medida", text: "Una web creada en torno a tu marca, tu público y la acción que quieres que haga la persona que visita." },
+              { title: "Rediseño web", text: "Renueva una web antigua con una estructura más clara, mejores visuales y una experiencia más cuidada." },
+              { title: "Mantenimiento puntual", text: "Paga solo cuando necesites cambios, ajustes o pequeñas mejoras. Sin compromiso mensual." },
+              { title: "Mantenimiento mensual", text: "Soporte continuo, actualizaciones y tranquilidad con un plan simple de 20 €/mes." }
+            ],
+            pricing: [
+              { name: "Web de pago único", price: "200 €", note: "Pago único", badge: "Ideal para empezar", points: ["Estructura principal personalizada", "Páginas esenciales y contacto", "Diseño responsive", "SEO básico", "Una ronda de ajustes"] },
+              { name: "Plan de mantenimiento", price: "20 €", note: "al mes", badge: "Ideal para apoyo continuo", featured: true, points: ["Cambios pequeños y contenido", "Correcciones y mejoras ligeras", "Respuesta prioritaria", "Más tranquilidad para fundadores", "Fácil de pausar o cancelar"] }
+            ],
+            process: [
+              { title: "Descubrimiento", text: "Definimos objetivo, estilo, páginas y contenido para empezar con claridad." },
+              { title: "Diseño", text: "Creo una dirección visual limpia, con espacio, tipografía elegante y sensación premium." },
+              { title: "Desarrollo", text: "Construyo la web con atención a la velocidad, la respuesta móvil y la facilidad de edición." },
+              { title: "Revisión", text: "Ajustamos detalles juntos hasta que la versión final se sienta pulida y lista para publicar." },
+              { title: "Soporte", text: "Después del lanzamiento, puedes seguir actualizando todo con ayuda puntual o con el plan mensual." }
+            ],
+            caseStudies: [
+              { name: "Luma Studio", tag: "Marca y reservas", text: "Una web minimalista para un estudio creativo que necesitaba explicar mejor sus servicios y generar más confianza." },
+              { name: "Clínica Marea", tag: "Pequeño negocio", text: "Un rediseño tranquilo y premium que mejoró la confianza, simplificó la navegación y facilitó encontrar los tratamientos." },
+              { name: "North Atelier", tag: "Marca personal", text: "Una web refinada para una consultora que quería una presencia más sólida sin costes recurrentes altos." }
+            ],
+            why: [
+              "Precios pensados para pequeños negocios sin parecer baratos.",
+              "Estructura limpia que facilita futuras ediciones.",
+              "Proceso directo, de persona a persona, con menos ruido y más claridad.",
+              "Un diseño editorial, moderno y con un minimalismo intencional."
+            ],
+            testimonials: [
+              { quote: "La web se siente mucho más premium. Ahora parece una marca establecida desde hace años, no desde hace unas semanas.", author: "Sophie L.", role: "Fundadora, estudio independiente" },
+              { quote: "Necesitaba un rediseño sereno y profesional. El resultado es simple, elegante y fácil de usar para clientes.", author: "Marc R.", role: "Consultor" },
+              { quote: "Comunicación clara, entrega rápida y una web que por fin refleja la calidad de mi trabajo.", author: "Anna B.", role: "Coach y marca personal" }
+            ],
+            faqs: [
+              { q: "¿Qué incluye la web de 200 €?", a: "Una web a medida para pequeños negocios con diseño limpio, versión móvil, páginas esenciales, configuración SEO básica y una sección de contacto. El alcance puede ajustarse si tu proyecto necesita algo más específico." },
+              { q: "¿Qué incluye el plan de 20 €/mes?", a: "El plan de mantenimiento cubre cambios pequeños, correcciones menores y actualizaciones ligeras de contenido. Es ideal cuando quieres ayuda continua sin contratar una agencia completa ni asumir una cuota alta." },
+              { q: "¿Puedo pedir cambios sin un plan mensual?", a: "Sí. Puedes solicitar mantenimiento puntual cuando lo necesites. Esa opción funciona muy bien si las actualizaciones son ocasionales y no mensuales." },
+              { q: "¿Cuánto tarda una web?", a: "La mayoría de webs pequeñas se completan en un plazo corto y enfocado cuando el contenido y la dirección están claros. El tiempo exacto depende del alcance y de la rapidez de las revisiones." },
+              { q: "¿Puedes rediseñar mi web actual?", a: "Sí. Ofrezco rediseños para negocios que ya tienen una web pero quieren una estructura más limpia, mejores visuales y un acabado más profesional." }
+            ],
+            finalCta: { title: "Una web sencilla también puede sentirse premium.", text: "Si quieres mejorar tu presencia online con un diseño web a medida o un rediseño inteligente, me encantará conocer tu proyecto.", button: "Pide presupuesto", secondary: "Contactar" }
+          },
+          pages: {
+            services: {
+              title: "Servicios pensados para claridad, calidad y conversión.",
+              intro: "Desde diseño web a medida hasta mantenimiento web, cada servicio está pensado para ayudar a pequeños negocios y marcas personales a verse más profesionales online.",
+              items: [
+                { title: "Diseño web a medida", text: "Una web creada desde cero alrededor de tus objetivos, tu público y el tono de tu marca." },
+                { title: "Rediseño web", text: "Una renovación visual y estructural para webs que ya no representan la calidad del negocio." },
+                { title: "Mantenimiento puntual", text: "¿Necesitas cambios, correcciones o ajustes de vez en cuando? Pide apoyo solo cuando haga falta." },
+                { title: "Mantenimiento mensual", text: "Un plan sencillo de 20 €/mes para soporte continuo, actualizaciones y pequeñas mejoras." },
+                { title: "Ideal para pequeños negocios y marcas personales", text: "Perfecto para fundadores, consultores, estudios y profesionales independientes que quieren una web premium sin una gran agencia." }
+              ]
+            },
+            pricing: {
+              title: "Precios claros y accesibles.",
+              intro: "Elige entre una web de pago único y un plan mensual de mantenimiento. El hosting, el dominio y las funciones extra se presupuestan aparte si hace falta.",
+              note: "El hosting, el registro de dominio, las herramientas externas y las funciones extra se presupuestan aparte cuando sea necesario.",
+              compareTitle: "Dos formas sencillas de trabajar juntos",
+              options: [
+                { title: "Web de pago único", price: "200 €", label: "Un solo pago", bullets: ["Diseño web a medida", "Apto para pequeños negocios", "Sin cuota mensual", "Mantenimiento puntual cuando se necesite"] },
+                { title: "Plan de mantenimiento", price: "20 €/mes", label: "Soporte continuo", bullets: ["Cambios pequeños y contenido", "Ayuda prioritaria", "Más tranquilidad", "Fácil de gestionar cada mes"] }
+              ]
+            },
+            about: {
+              title: "Una historia de fundadora basada en un diseño sereno y cuidado.",
+              intro: "Creo webs para personas que se preocupan por cómo se percibe su negocio online. No buscan algo llamativo, sino algo claro, creíble y bien hecho.",
+              story: [
+                "Empecé a construir webs porque veía negocios muy buenos frenados por páginas desactualizadas, recargadas o difíciles de confiar.",
+                "Mi trabajo se centra en lo esencial: estructura limpia, tipografía elegante, navegación simple y mensajes seguros sin exagerar.",
+                "Me gusta ayudar a que un pequeño negocio parezca ya consolidado, incluso si aún está empezando. Ese cambio puede transformar la primera impresión antes incluso de una llamada.",
+                "El proceso es deliberadamente cercano, claro y práctico. Menos teatro de agencia, más buenas decisiones."
+              ]
+            },
+            faq: { title: "Preguntas frecuentes", intro: "Respuestas rápidas antes de empezar.", note: "¿Aún tienes dudas? Envíame un mensaje y te responderé con los detalles que mejor encajen con tu proyecto." },
+            contact: { title: "Cuéntame tu proyecto.", intro: "Explícame qué necesitas, cuál es tu presupuesto y qué tipo de web quieres. Te responderé con el siguiente paso y una recomendación honesta.", email: "hello@ateliernorth.com", cta: "Fácil, cercano y sin complicaciones.", socialsTitle: "O encuéntrame aquí" },
+            legal: { title: "Aviso legal", intro: "Esta página es un marcador de posición limpio para tu aviso legal. Sustitúyelo por los datos reales de tu negocio antes de publicar.", content: ["Incluye aquí el nombre de la empresa, la dirección, la entidad legal y los datos de registro.", "Añade la información fiscal, la responsabilidad editorial y el texto legal específico de tu jurisdicción."] },
+            privacy: { title: "Política de privacidad", intro: "Esta página es un marcador de posición limpio para tu política de privacidad. Sustitúyela por tu política real antes del lanzamiento.", content: ["Explica qué datos recoges, por qué los recoges, durante cuánto tiempo los guardas y quién puede acceder a ellos.", "Añade tus datos de contacto para solicitudes de privacidad y una explicación sencilla de las cookies si aplica."] }
+          }
+        },
+        ca: {
+          meta: { title: "Atelier North — Llocs web a mida des de 200 €", description: "Disseny web minimalista i premium per a petits negocis i marques personals. Llocs web a mida des de 200 €, amb manteniment opcional des de 20 €/mes." },
+          nav: { home: "Inici", services: "Serveis", portfolio: "Portfoli", pricing: "Preus", about: "Sobre mi", faq: "FAQ", contact: "Contacte", quote: "Demana pressupost" },
+          footer: { note: "Llocs web minimalistes per a negocis que volen projectar més professionalitat en línia.", legal: "Avís legal", privacy: "Política de privacitat" },
+          common: {
+            intro: "Disseny web a mida, redissenys i manteniment per a marques que volen una presència online neta i premium.",
+            learnMore: "Més informació",
+            startProject: "Comença el projecte",
+            viewPricing: "Veure preus",
+            requestQuote: "Demana pressupost",
+            from200: "des de 200 €",
+            monthly20: "20 €/mes",
+            custom: "Disseny a mida",
+            mobile: "Adaptat a mòbil",
+            seo: "Preparat per a SEO",
+            fast: "Lliurament ràpid"
+          },
+          home: {
+            eyebrow: "Disseny web boutique",
+            title: "Llocs web a mida des de 200 €",
+            subtitle: "Un lloc web minimalista i premium per al teu negoci, dissenyat amb cura, adaptat a mòbil, preparat per a SEO i pensat perquè transmetis més professionalitat en línia.",
+            cta1: "Demana pressupost",
+            cta2: "Veure preus",
+            trustTitle: "Per què els clients trien aquest enfocament",
+            servicesTitle: "Serveis",
+            pricingTitle: "Preus",
+            processTitle: "Com funciona",
+            portfolioTitle: "Portfoli / casos d'estudi",
+            chooseTitle: "Per què treballar amb mi",
+            testimonialsTitle: "Testimonis",
+            faqTitle: "FAQ",
+            finalCtaTitle: "Preparat per a un web que es senti cuidat?",
+            finalCtaText: "Tant si necessites un web nou com un redisseny més clar, t'ajudo a publicar amb calma, claredat i un acabat premium.",
+            finalCtaButton: "Demana pressupost",
+            finalCtaSecondary: "Explorar serveis",
+            trust: ["Disseny a mida", "Adaptat a mòbil", "Preparat per a SEO", "Lliurament ràpid"],
+            services: [
+              { title: "Disseny web a mida", text: "Un web creat al voltant de la teva marca, el teu públic i l'acció que vols que faci la persona que visita." },
+              { title: "Redisseny web", text: "Renova un web antic amb una estructura més clara, millors visuals i una experiència més cuidada." },
+              { title: "Manteniment puntual", text: "Paga només quan necessitis canvis, ajustos o petites millores. Sense compromís mensual." },
+              { title: "Manteniment mensual", text: "Suport continu, actualitzacions i tranquil·litat amb un pla senzill de 20 €/mes." }
+            ],
+            pricing: [
+              { name: "Web de pagament únic", price: "200 €", note: "Pagament únic", badge: "Ideal per començar", points: ["Estructura principal personalitzada", "Pàgines essencials i contacte", "Disseny responsive", "SEO bàsic", "Una ronda d'ajustos"] },
+              { name: "Pla de manteniment", price: "20 €", note: "al mes", badge: "Ideal per a suport continu", featured: true, points: ["Canvis petits i contingut", "Correccions i millores lleugeres", "Resposta prioritària", "Més tranquil·litat per a fundadors", "Fàcil de pausar o cancel·lar"] }
+            ],
+            process: [
+              { title: "Descoberta", text: "Definim objectiu, estil, pàgines i contingut per començar amb claredat." },
+              { title: "Disseny", text: "Creo una direcció visual neta, amb espai, tipografia elegant i sensació premium." },
+              { title: "Construcció", text: "Construeixo el web amb cura per garantir velocitat, resposta mòbil i facilitat d'edició." },
+              { title: "Revisió", text: "Ajustem detalls junts fins que la versió final se senti polida i a punt per publicar." },
+              { title: "Suport", text: "Després del llançament, pots mantenir-ho actualitzat amb ajuda puntual o amb el pla mensual." }
+            ],
+            caseStudies: [
+              { name: "Luma Studio", tag: "Marca i reserves", text: "Un web minimalista per a un estudi creatiu que necessitava explicar millor els serveis i generar més confiança." },
+              { name: "Clínica Marea", tag: "Petit negoci", text: "Un redisseny serè i premium que va millorar la confiança, simplificar la navegació i facilitar la cerca de tractaments." },
+              { name: "North Atelier", tag: "Marca personal", text: "Un web refinat per a una consultora que volia una presència més sòlida sense despeses recurrents altes." }
+            ],
+            why: [
+              "Preus pensats per a petits negocis sense semblar barats.",
+              "Estructura neta que facilita futures edicions.",
+              "Procés directe, de persona a persona, amb menys soroll i més claredat.",
+              "Un disseny editorial, modern i amb un minimalisme intencional."
+            ],
+            testimonials: [
+              { quote: "El web se sent molt més premium. Ara sembla una marca consolidada des de fa anys, no des de fa setmanes.", author: "Sophie L.", role: "Fundadora, estudi independent" },
+              { quote: "Necessitava un redisseny serè i professional. El resultat és simple, elegant i fàcil d'utilitzar per als clients.", author: "Marc R.", role: "Consultor" },
+              { quote: "Comunicació clara, lliurament ràpid i un web que finalment reflecteix la qualitat de la meva feina.", author: "Anna B.", role: "Coach i marca personal" }
+            ],
+            faqs: [
+              { q: "Què inclou el web de 200 €?", a: "Un web a mida per a petits negocis amb disseny net, versió mòbil, pàgines essencials, configuració SEO bàsica i una secció de contacte. L'abast es pot ajustar si el teu projecte necessita alguna cosa més específica." },
+              { q: "Què inclou el pla de 20 €/mes?", a: "El pla de manteniment cobreix canvis petits, correccions menors i actualitzacions lleugeres de contingut. És ideal quan vols ajuda contínua sense contractar una agència completa ni assumir una quota gran." },
+              { q: "Puc demanar canvis sense un pla mensual?", a: "Sí. Pots demanar manteniment puntual quan ho necessitis. Aquesta opció funciona molt bé si les actualitzacions són ocasionals i no mensuals." },
+              { q: "Quant triga un web?", a: "La majoria de webs petites es completen en un termini curt i concentrat quan el contingut i la direcció són clars. El temps exacte depèn de l'abast i de la rapidesa de les revisions." },
+              { q: "Pots redissenyar el meu web actual?", a: "Sí. Ofereixo redissenys per a negocis que ja tenen un web però volen una estructura més neta, millors visuals i un acabat més professional." }
+            ],
+            finalCta: { title: "Un web senzill també pot sentir-se premium.", text: "Si vols millorar la teva presència online amb un disseny web a mida o un redisseny intel·ligent, m'encantarà conèixer el teu projecte.", button: "Demana pressupost", secondary: "Contacta" }
+          },
+          pages: {
+            services: { title: "Serveis pensats per a la claredat, la qualitat i la conversió.", intro: "Des de disseny web a mida fins a manteniment web, cada servei està pensat per ajudar petits negocis i marques personals a veure's més professionals en línia.", items: [
+              { title: "Disseny web a mida", text: "Un web creat des de zero al voltant dels teus objectius, el teu públic i el to de la teva marca." },
+              { title: "Redisseny web", text: "Una renovació visual i estructural per a webs que ja no representen la qualitat del negoci." },
+              { title: "Manteniment puntual", text: "Necessites canvis, correccions o ajustos de tant en tant? Demana suport només quan calgui." },
+              { title: "Manteniment mensual", text: "Un pla senzill de 20 €/mes per a suport continu, actualitzacions i petites millores." },
+              { title: "Ideal per a petits negocis i marques personals", text: "Perfecte per a fundadors, consultors, estudis i professionals independents que volen un web premium sense una gran agència." }
+            ] },
+            pricing: { title: "Preus clars i accessibles.", intro: "Tria entre un web de pagament únic i un pla mensual de manteniment. L'allotjament, el domini i les funcions extra es pressuposten a part si cal.", note: "L'allotjament, el registre de domini, les eines externes i les funcions extra es pressuposten a part quan sigui necessari.", compareTitle: "Dues maneres senzilles de treballar junts", options: [
+              { title: "Web de pagament únic", price: "200 €", label: "Un sol pagament", bullets: ["Disseny web a mida", "Apt per a petits negocis", "Sense quota mensual", "Manteniment puntual quan calgui"] },
+              { title: "Pla de manteniment", price: "20 €/mes", label: "Suport continu", bullets: ["Canvis petits i contingut", "Ajuda prioritària", "Més tranquil·litat", "Fàcil de gestionar cada mes"] }
+            ] },
+            about: { title: "Una història de fundadora basada en un disseny serè i cuidat.", intro: "Creo webs per a persones que es preocupen per com es percep el seu negoci online. No busquen una cosa cridanera, sinó clara, creïble i ben feta.", story: [
+              "Vaig començar a construir webs perquè veia negocis molt bons frenats per pàgines desactualitzades, carregades o difícils de confiar.",
+              "La meva feina se centra en l'essencial: estructura neta, tipografia elegant, navegació simple i missatges segurs sense exagerar.",
+              "M'agrada ajudar que un petit negoci sembli ja consolidat, fins i tot si encara està començant. Aquest canvi pot transformar la primera impressió abans d'una trucada.",
+              "El procés és deliberadament proper, clar i pràctic. Menys teatre d'agència, més bones decisions."
+            ] },
+            faq: { title: "Preguntes freqüents", intro: "Respostes ràpides abans de començar.", note: "Encara tens dubtes? Envia'm un missatge i et respondré amb els detalls que millor encaixin amb el teu projecte." },
+            contact: { title: "Explica'm el teu projecte.", intro: "Explica'm què necessites, quin pressupost tens i quin tipus de web vols. Et respondré amb el següent pas i una recomanació honesta.", email: "hello@ateliernorth.com", cta: "Fàcil, proper i sense complicacions.", socialsTitle: "O troba'm aquí" },
+            legal: { title: "Avís legal", intro: "Aquesta pàgina és un marcador de posició net per al teu avís legal. Substitueix-la per les dades reals del teu negoci abans de publicar.", content: ["Inclou aquí el nom de l'empresa, l'adreça, l'entitat legal i les dades de registre.", "Afegeix la informació fiscal, la responsabilitat editorial i el text legal específic de la teva jurisdicció."] },
+            privacy: { title: "Política de privacitat", intro: "Aquesta pàgina és un marcador de posició net per a la teva política de privacitat. Substitueix-la per la política real abans del llançament.", content: ["Explica quines dades reculls, per què les reculls, durant quant temps les guardes i qui hi pot accedir.", "Afegeix les dades de contacte per a sol·licituds de privacitat i una explicació senzilla de les cookies si cal."] }
+          }
+        },
+        fr: {
+          meta: { title: "Atelier North — Sites web sur mesure à partir de 200 €", description: "Design web minimaliste et premium pour petites entreprises et marques personnelles. Sites web sur mesure à partir de 200 €, avec maintenance optionnelle dès 20 €/mois." },
+          nav: { home: "Accueil", services: "Services", portfolio: "Portfolio", pricing: "Tarifs", about: "À propos", faq: "FAQ", contact: "Contact", quote: "Demander un devis" },
+          footer: { note: "Des sites minimalistes pour les entreprises qui veulent paraître plus professionnelles en ligne.", legal: "Mentions légales", privacy: "Politique de confidentialité" },
+          common: {
+            intro: "Conception de sites sur mesure, refontes et maintenance pour les marques qui veulent une présence en ligne propre et premium.",
+            learnMore: "En savoir plus",
+            startProject: "Lancer votre projet",
+            viewPricing: "Voir les tarifs",
+            requestQuote: "Demander un devis",
+            from200: "à partir de 200 €",
+            monthly20: "20 €/mois",
+            custom: "Design sur mesure",
+            mobile: "Adapté mobile",
+            seo: "Prêt pour le SEO",
+            fast: "Livraison rapide"
+          },
+          home: {
+            eyebrow: "Design web boutique",
+            title: "Sites web sur mesure à partir de 200 €",
+            subtitle: "Un site minimaliste et premium pour votre entreprise — conçu avec soin, adapté au mobile, prêt pour le SEO et pensé pour vous faire paraître plus professionnel en ligne.",
+            cta1: "Demander un devis",
+            cta2: "Voir les tarifs",
+            trustTitle: "Pourquoi les clients choisissent cette approche",
+            servicesTitle: "Services",
+            pricingTitle: "Tarifs",
+            processTitle: "Comment ça marche",
+            portfolioTitle: "Portfolio / études de cas",
+            chooseTitle: "Pourquoi travailler avec moi",
+            testimonialsTitle: "Témoignages",
+            faqTitle: "FAQ",
+            finalCtaTitle: "Prêt pour un site qui paraît pensé avec soin ?",
+            finalCtaText: "Que vous ayez besoin d'un nouveau site ou d'une refonte plus claire, je vous aide à lancer avec calme, clarté et une finition premium.",
+            finalCtaButton: "Demander un devis",
+            finalCtaSecondary: "Explorer les services",
+            trust: ["Design sur mesure", "Adapté mobile", "Prêt pour le SEO", "Livraison rapide"],
+            services: [
+              { title: "Design de site sur mesure", text: "Un site conçu autour de votre marque, de votre audience et de l'action que vous souhaitez susciter." },
+              { title: "Refonte de site", text: "Modernisez un ancien site avec une structure plus claire, des visuels plus forts et une expérience plus élégante." },
+              { title: "Maintenance à la demande", text: "Payez seulement lorsque vous avez besoin de mises à jour, de corrections ou de petits ajustements." },
+              { title: "Maintenance mensuelle", text: "Support continu, mises à jour et tranquillité d'esprit avec un plan simple à 20 €/mois." }
+            ],
+            pricing: [
+              { name: "Site à paiement unique", price: "200 €", note: "Paiement unique", badge: "Idéal pour démarrer", points: ["Structure d'accueil personnalisée", "Pages essentielles et contact", "Mise en page responsive", "SEO de base", "Une série de retouches"] },
+              { name: "Plan de maintenance", price: "20 €", note: "par mois", badge: "Idéal pour un soutien continu", featured: true, points: ["Petites mises à jour et contenus", "Corrections et améliorations légères", "Réponse prioritaire", "Plus de sérénité pour les fondateurs", "Simple à suspendre ou à arrêter"] }
+            ],
+            process: [
+              { title: "Découverte", text: "Nous définissons l'objectif, le style, les pages et les besoins de contenu pour partir avec clarté." },
+              { title: "Design", text: "Je crée une direction visuelle épurée, avec de l'espace, une typographie élégante et une sensation premium." },
+              { title: "Développement", text: "Je construis votre site avec soin pour assurer la vitesse, la compatibilité mobile et la facilité d'édition." },
+              { title: "Revue", text: "Nous affinons les détails ensemble jusqu'à ce que la version finale soit soignée et prête à publier." },
+              { title: "Support", text: "Après le lancement, vous pouvez continuer à faire évoluer le site avec une aide ponctuelle ou un plan mensuel." }
+            ],
+            caseStudies: [
+              { name: "Luma Studio", tag: "Marque & réservations", text: "Un site minimaliste pour un studio créatif qui devait clarifier ses services et renforcer la confiance." },
+              { name: "Clinique Marea", tag: "Petite entreprise", text: "Une refonte calme et premium qui a renforcé la confiance, simplifié la navigation et facilité l'accès aux soins." },
+              { name: "North Atelier", tag: "Marque personnelle", text: "Un site raffiné pour une consultante souhaitant une présence plus solide sans frais récurrents élevés." }
+            ],
+            why: [
+              "Des tarifs adaptés aux petites entreprises, sans paraître bon marché.",
+              "Une structure claire qui rend les futures modifications plus simples.",
+              "Un processus direct, humain, avec moins de bruit et plus de clarté.",
+              "Un design éditorial, moderne et volontairement sobre."
+            ],
+            testimonials: [
+              { quote: "Le site paraît beaucoup plus premium. Il donne maintenant l'impression d'une marque établie depuis des années, pas depuis quelques semaines.", author: "Sophie L.", role: "Fondatrice, studio indépendant" },
+              { quote: "J'avais besoin d'une refonte calme et professionnelle. Le résultat est simple, élégant et facile à utiliser pour les clients.", author: "Marc R.", role: "Consultant" },
+              { quote: "Communication claire, livraison rapide et un site qui reflète enfin la qualité de mon travail.", author: "Anna B.", role: "Coach et marque personnelle" }
+            ],
+            faqs: [
+              { q: "Que comprend le site à 200 € ?", a: "Un site sur mesure pour petite entreprise avec un design épuré, une version mobile, les pages essentielles, une configuration SEO de base et une section contact. Le périmètre peut être ajusté si votre projet demande quelque chose de plus précis." },
+              { q: "Que comprend le plan à 20 €/mois ?", a: "Le plan de maintenance couvre les petites mises à jour, les corrections mineures et les changements de contenu légers. Il est idéal si vous voulez une aide continue sans engager une agence complète ni un gros forfait." },
+              { q: "Puis-je demander des changements sans plan mensuel ?", a: "Oui. Vous pouvez demander une maintenance ponctuelle quand vous en avez besoin. C'est parfait si vos mises à jour sont occasionnelles plutôt que mensuelles." },
+              { q: "Combien de temps prend un site ?", a: "La plupart des petits sites sont réalisés dans un délai court et concentré une fois le contenu et la direction définis. Le timing exact dépend de l'ampleur et de la rapidité des retours." },
+              { q: "Pouvez-vous refondre mon site existant ?", a: "Oui. Je propose des refontes pour les entreprises qui ont déjà un site mais veulent une structure plus claire, des visuels plus forts et une finition plus professionnelle." }
+            ],
+            finalCta: { title: "Un site simple peut aussi paraître premium.", text: "Si vous souhaitez améliorer votre présence en ligne avec un design sur mesure ou une refonte intelligente, je serais ravi d'en savoir plus sur votre projet.", button: "Demander un devis", secondary: "Me contacter" }
+          },
+          pages: {
+            services: { title: "Des services conçus pour la clarté, la qualité et la conversion.", intro: "Du design de site sur mesure à la maintenance web, chaque service est pensé pour aider les petites entreprises et les marques personnelles à paraître plus professionnelles en ligne.", items: [
+              { title: "Design de site sur mesure", text: "Un site créé depuis zéro autour de vos objectifs, de votre audience et du ton de votre marque." },
+              { title: "Refonte de site", text: "Une remise à niveau visuelle et structurelle pour les sites qui ne reflètent plus la qualité de l'entreprise." },
+              { title: "Maintenance à la demande", text: "Besoin de mises à jour, de corrections ou d'ajustements de temps en temps ? Demandez de l'aide seulement lorsque c'est nécessaire." },
+              { title: "Maintenance mensuelle", text: "Un plan simple à 20 €/mois pour le support continu, les mises à jour et les petites améliorations." },
+              { title: "Idéal pour les petites entreprises et les marques personnelles", text: "Parfait pour les fondateurs, consultants, studios et indépendants qui veulent un site premium sans grande agence." }
+            ] },
+            pricing: { title: "Des tarifs clairs et accessibles.", intro: "Choisissez entre un site à paiement unique et un plan de maintenance mensuel. L'hébergement, le domaine et les fonctionnalités supplémentaires peuvent être chiffrés séparément selon votre configuration.", note: "L'hébergement, l'enregistrement du domaine, les outils tiers et les fonctionnalités supplémentaires sont chiffrés séparément si nécessaire.", compareTitle: "Deux façons simples de travailler ensemble", options: [
+              { title: "Site à paiement unique", price: "200 €", label: "Un seul paiement", bullets: ["Design de site sur mesure", "Adapté aux petites entreprises", "Sans frais mensuels", "Maintenance ponctuelle si besoin"] },
+              { title: "Plan de maintenance", price: "20 €/mois", label: "Support continu", bullets: ["Petites mises à jour et contenus", "Aide prioritaire", "Plus de sérénité", "Facile à gérer chaque mois"] }
+            ] },
+            about: { title: "Une histoire de fondatrice ancrée dans un design calme et réfléchi.", intro: "Je crée des sites pour les personnes qui tiennent à la perception de leur entreprise en ligne. Pas pour quelque chose de tapageur, mais pour quelque chose de clair, crédible et bien réalisé.", story: [
+              "J'ai commencé à construire des sites parce que je voyais de bonnes entreprises freinées par des sites datés, encombrés ou difficiles à faire confiance.",
+              "Mon travail se concentre sur l'essentiel : structure claire, typographie élégante, navigation simple et messages confiants sans excès.",
+              "J'aime aider une petite entreprise à paraître déjà établie, même si elle est encore au début. Ce changement peut transformer la première impression avant même un appel.",
+              "Le processus est volontairement humain, direct et pratique. Moins de théâtre d'agence, plus de bonnes décisions."
+            ] },
+            faq: { title: "Questions fréquentes", intro: "Quelques réponses rapides avant de commencer.", note: "Vous avez encore un doute ? Envoyez un message et je vous répondrai avec les détails les plus adaptés à votre projet." },
+            contact: { title: "Parlez-moi de votre projet.", intro: "Expliquez-moi ce dont vous avez besoin, votre budget et le type de site souhaité. Je vous répondrai avec la prochaine étape et une recommandation honnête.", email: "hello@ateliernorth.com", cta: "Simple, humain et facile à démarrer.", socialsTitle: "Ou retrouvez-moi ici" },
+            legal: { title: "Mentions légales", intro: "Cette page est un espace réservé propre pour vos mentions légales. Remplacez-la par vos vraies informations avant publication.", content: ["Ajoutez ici le nom de l'entreprise, l'adresse, la forme juridique et les informations d'immatriculation.", "Ajoutez les informations fiscales, la responsabilité éditoriale et le texte légal spécifique à votre juridiction."] },
+            privacy: { title: "Politique de confidentialité", intro: "Cette page est un espace réservé propre pour votre politique de confidentialité. Remplacez-la par votre politique réelle avant la mise en ligne.", content: ["Expliquez quelles données vous collectez, pourquoi vous les collectez, combien de temps vous les conservez et qui peut y accéder.", "Ajoutez vos coordonnées pour les demandes liées à la confidentialité et une explication simple des cookies si nécessaire."] }
+          }
+        }
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'en';
+    let currentRoute = getRoute();
+    const main = document.getElementById('main');
+    const nav = document.getElementById('primaryNav');
+    const navToggle = document.getElementById('navToggle');
+    const langButtons = [...document.querySelectorAll('[data-lang]')];
+
+    function getRoute() {
+      const hash = location.hash.replace('#', '');
+      if (hash.startsWith('/')) return hash.slice(1) || 'home';
+      return hash || 'home';
+    }
+
+    function t(path) {
+      const parts = path.split('.');
+      let obj = SITE.content[currentLang];
+      for (const part of parts) obj = obj?.[part];
+      return obj ?? '';
+    }
+
+    function linkRoute(route, label) {
+      return `<a class="nav-link${currentRoute === route ? ' active' : ''}" href="#/${route}">${label}</a>`;
+    }
+
+    function renderHeader() {
+      const n = t('nav');
+      nav.innerHTML = [
+        linkRoute('home', n.home),
+        linkRoute('services', n.services),
+        linkRoute('portfolio', n.portfolio),
+        linkRoute('pricing', n.pricing),
+        linkRoute('about', n.about),
+        linkRoute('faq', n.faq),
+        linkRoute('contact', n.contact)
+      ].join('');
+      document.getElementById('headerCta').textContent = n.quote;
+      document.getElementById('brand-name').textContent = SITE.brand;
+      document.getElementById('footer-brand').textContent = SITE.brand;
+      document.getElementById('footer-note').textContent = t('footer.note');
+      document.getElementById('footerLinks').innerHTML = `
+        <a href="#/legal">${t('footer.legal')}</a>
+        <a href="#/privacy">${t('footer.privacy')}</a>
+      `;
+      document.getElementById('socialLinks').innerHTML = SITE.socials.map(s => `<a href="${s.href}" target="_blank" rel="noreferrer">${s.label}</a>`).join('');
+
+      langButtons.forEach(btn => {
+        const active = btn.dataset.lang === currentLang;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function renderHome() {
+      const c = t('home');
+      const common = t('common');
+      const ui = {
+        en: { oneTime: 'One-time start option', support: 'Support options', processIntro: 'A simple five-step process that keeps the project focused and calm from start to finish.', portfolioIntro: 'Three realistic examples of the kind of work this studio is built for: clean presentation, stronger trust, and easier conversion.', whyIntro: 'A practical, founder-friendly approach for businesses that want premium web design without unnecessary complexity.', testimonialsIntro: 'Polished feedback from clients who wanted a better first impression and a more trustworthy online presence.' },
+        es: { oneTime: 'Opción de inicio único', support: 'Opciones de soporte', processIntro: 'Un proceso sencillo de cinco pasos que mantiene el proyecto enfocado y tranquilo de principio a fin.', portfolioIntro: 'Tres ejemplos realistas del tipo de trabajo para el que está pensado este estudio: presentación limpia, más confianza y mejor conversión.', whyIntro: 'Un enfoque práctico y cercano para negocios que quieren un diseño web premium sin complejidad innecesaria.', testimonialsIntro: 'Opiniones pulidas de clientes que querían una mejor primera impresión y una presencia online más confiable.' },
+        ca: { oneTime: 'Opció d’inici únic', support: 'Opcions de suport', processIntro: 'Un procés senzill de cinc passos que manté el projecte enfocat i tranquil de principi a fi.', portfolioIntro: 'Tres exemples realistes del tipus de feina per al qual està pensat aquest estudi: presentació neta, més confiança i millor conversió.', whyIntro: 'Un enfocament pràctic i proper per a negocis que volen un disseny web premium sense complexitat innecessària.', testimonialsIntro: 'Opinions polides de clients que volien una millor primera impressió i una presència online més fiable.' },
+        fr: { oneTime: 'Option de départ unique', support: 'Options de support', processIntro: 'Un processus simple en cinq étapes qui garde le projet clair et serein du début à la fin.', portfolioIntro: 'Trois exemples réalistes du type de travail pour lequel ce studio est conçu : présentation claire, confiance renforcée et conversion facilitée.', whyIntro: 'Une approche pratique et accessible pour les entreprises qui veulent un design web premium sans complexité inutile.', testimonialsIntro: 'Des retours soignés de clients qui voulaient une meilleure première impression et une présence en ligne plus crédible.' }
+      };
+      const services = c.services.map(item => `<article class="card"><h3>${item.title}</h3><p>${item.text}</p></article>`).join('');
+      const pricing = c.pricing.map((item, idx) => `
+        <article class="card price-card${item.featured ? ' featured' : ''}">
+          <div class="tag">${item.badge}</div>
+          <h3>${item.name}</h3>
+          <div class="price"><span class="amount">${item.price}</span><span class="term">${item.note}</span></div>
+          <ul>
+            ${item.points.map(p => `<li>${p}</li>`).join('')}
+          </ul>
+          <div style="margin-top:16px;">
+            <a class="button${item.featured ? ' primary' : ''}" href="#/contact">${idx === 0 ? c.cta1 : c.cta1}</a>
+          </div>
+        </article>`).join('');
+      const process = c.process.map(item => `<article class="card step-card"><h3>${item.title}</h3><p>${item.text}</p></article>`).join('');
+      const cases = c.caseStudies.map(item => `
+        <article class="card">
+          <div class="case-media"><div class="case-mark">${item.name}</div></div>
+          <div class="tag">${item.tag}</div>
+          <h3>${item.name}</h3>
+          <p>${item.text}</p>
+        </article>`).join('');
+      const why = c.why.map(item => `<div class="pill">${item}</div>`).join('');
+      const testimonials = c.testimonials.map(item => `<article class="card"><blockquote><p>“${item.quote}”</p></blockquote><div class="quote-meta">${item.author} · ${item.role}</div></article>`).join('');
+      const faq = c.faqs.map(item => `<details><summary>${item.q}</summary><div class="answer">${item.a}</div></details>`).join('');
+      main.innerHTML = `
+        <section class="hero">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow">${c.eyebrow}</div>
+              <h1>${c.title}</h1>
+              <p>${c.subtitle}</p>
+              <div class="hero-actions">
+                <a class="button primary" href="#/contact">${c.cta1}</a>
+                <a class="button ghost" href="#/pricing">${c.cta2}</a>
+              </div>
+            </div>
+            <aside class="hero-panel">
+              <div class="panel-card">
+                <strong>${common.from200}</strong>
+                <p>${t('pages.pricing.note')}</p>
+              </div>
+              <div class="stat-row">
+                <div class="stat"><span class="num">1</span><span class="label">${ui[currentLang].oneTime}</span></div>
+                <div class="stat"><span class="num">2</span><span class="label">${ui[currentLang].support}</span></div>
+              </div>
+              <div class="panel-card">
+                <strong>${c.chooseTitle}</strong>
+                <p>${common.intro}</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section tight">
+          <div class="container">
+            <div class="pill-row">${commonList(common, c.trust)}</div>
+          </div>
+        </section>
+
+        <section class="section" id="services">
+          <div class="container">
+            <div class="section-head">
+              <div><h2>${c.servicesTitle}</h2></div>
+              <p class="intro">${common.intro}</p>
+            </div>
+            <div class="grid-4">${services}</div>
+          </div>
+        </section>
+
+        <section class="section" id="pricing">
+          <div class="container">
+            <div class="section-head">
+              <div><h2>${c.pricingTitle}</h2></div>
+              <p class="intro">${t('pages.pricing.intro')}</p>
+            </div>
+            <div class="grid-2 pricing-grid">${pricing}</div>
+          </div>
+        </section>
+
+        <section class="section" id="process">
+          <div class="container">
+            <div class="section-head">
+              <div><h2>${c.processTitle}</h2></div>
+              <p class="intro">${ui[currentLang].processIntro}</p>
+            </div>
+            <div class="grid-3 steps">${process}</div>
+          </div>
+        </section>
+
+        <section class="section" id="portfolio">
+          <div class="container">
+            <div class="section-head">
+              <div><h2>${c.portfolioTitle}</h2></div>
+              <p class="intro">${ui[currentLang].portfolioIntro}</p>
+            </div>
+            <div class="grid-3">${cases}</div>
+          </div>
+        </section>
+
+        <section class="section" id="why">
+          <div class="container">
+            <div class="section-head">
+              <div><h2>${c.chooseTitle}</h2></div>
+              <p class="intro">${ui[currentLang].whyIntro}</p>
+            </div>
+            <div class="card">
+              <div class="pill-row">${why}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="testimonials">
+          <div class="container">
+            <div class="section-head">
+              <div><h2>${c.testimonialsTitle}</h2></div>
+              <p class="intro">${ui[currentLang].testimonialsIntro}</p>
+            </div>
+            <div class="grid-3">${testimonials}</div>
+          </div>
+        </section>
+
+        <section class="section faq" id="faq">
+          <div class="container">
+            <div class="section-head">
+              <div><h2>${c.faqTitle}</h2></div>
+              <p class="intro">${t('pages.faq.intro')}</p>
+            </div>
+            ${faq}
+            <p class="small-note" style="margin-top:12px;">${t('pages.faq.note')}</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="cta-band">
+              <h2 style="color:#fff;">${c.finalCtaTitle}</h2>
+              <p>${c.finalCtaText}</p>
+              <div class="hero-actions">
+                <a class="button primary" href="#/contact">${c.finalCtaButton}</a>
+                <a class="button ghost" href="#/services">${c.finalCtaSecondary}</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function commonList(common, items) {
+      const map = [common.custom, common.mobile, common.seo, common.fast];
+      return items.map((item, i) => `<span class="pill">${item || map[i]}</span>`).join('');
+    }
+
+    function renderSimplePage(key) {
+      const page = t(`pages.${key}`);
+      const content = page.content ? page.content.map(item => `<article class="card"><p>${item}</p></article>`).join('') : '';
+      const extra = key === 'services'
+        ? `<div class="grid-2" style="margin-top:16px;">${page.items.map(item => `<article class="card"><h3>${item.title}</h3><p>${item.text}</p></article>`).join('')}</div>`
+        : key === 'pricing'
+          ? `<div class="grid-2 pricing-grid" style="margin-top:16px;">${page.options.map(item => `<article class="card${idx === 1 ? ' price-card featured' : ''}"><div class="tag">${item.label}</div><h3>${item.title}</h3><div class="price"><span class="amount">${item.price}</span></div><ul>${item.bullets.map(b => `<li>${b}</li>`).join('')}</ul></article>`).join('')}</div>`
+          : key === 'about'
+            ? `<div class="grid-2" style="margin-top:16px;">${page.story.map(text => `<article class="card"><p>${text}</p></article>`).join('')}</div>`
+            : key === 'faq'
+              ? `<div class="faq" style="margin-top:16px;">${t('home').faqs.map(item => `<details><summary>${item.q}</summary><div class="answer">${item.a}</div></details>`).join('')}</div><p class="small-note" style="margin-top:12px;">${page.note}</p>`
+              : key === 'contact'
+                ? contactPage()
+                : `<div class="grid-2" style="margin-top:16px;">${content}</div>`;
+
+      main.innerHTML = `
+        <section class="page-intro">
+          <div class="container">
+            <div class="eyebrow">${key === 'legal' ? t('footer.legal') : key === 'privacy' ? t('footer.privacy') : t(`nav.${key}`) || ''}</div>
+            <h2>${page.title}</h2>
+            <p>${page.intro}</p>
+          </div>
+        </section>
+        <section class="section" style="padding-top:0;">
+          <div class="container">
+            ${extra}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPortfolioPage() {
+      const c = t('home');
+      const introByLang = {
+        en: 'A small selection of realistic projects that show how a calm, premium web design approach can improve trust and clarity.',
+        es: 'Una pequeña selección de proyectos realistas que muestran cómo un enfoque sereno y premium puede mejorar la confianza y la claridad.',
+        ca: 'Una petita selecció de projectes realistes que mostren com un enfocament serè i premium pot millorar la confiança i la claredat.',
+        fr: 'Une petite sélection de projets réalistes qui montrent comment une approche calme et premium du web design peut renforcer la confiance et la clarté.'
+      };
+      const cases = c.caseStudies.map(item => `
+        <article class="card">
+          <div class="case-media"><div class="case-mark">${item.name}</div></div>
+          <div class="tag">${item.tag}</div>
+          <h3>${item.name}</h3>
+          <p>${item.text}</p>
+        </article>`).join('');
+      main.innerHTML = `
+        <section class="page-intro">
+          <div class="container">
+            <div class="eyebrow">${t('nav.portfolio')}</div>
+            <h2>${c.portfolioTitle}</h2>
+            <p>${introByLang[currentLang]}</p>
+          </div>
+        </section>
+        <section class="section" style="padding-top:0;">
+          <div class="container">
+            <div class="grid-3">${cases}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function contactPage() {
+      const p = t('pages.contact');
+      return `
+        <div class="contact-wrap">
+          <div class="card">
+            <h3>${p.title}</h3>
+            <p>${p.intro}</p>
+            <p class="small-note"><strong>${p.email}</strong></p>
+            <p>${p.cta}</p>
+            <div class="social-links" style="margin-top:18px;">${SITE.socials.map(s => `<a href="${s.href}" target="_blank" rel="noreferrer">${s.label}</a>`).join('')}</div>
+          </div>
+          <div class="card">
+            <form name="contact" method="POST" data-netlify="true">
+              <input type="hidden" name="form-name" value="contact" />
+              <div class="field-grid">
+                <div class="field">
+                  <label for="name">${labelFor('name')}</label>
+                  <input id="name" name="name" type="text" required placeholder="${placeholderFor('name')}" />
+                </div>
+                <div class="field">
+                  <label for="email">${labelFor('email')}</label>
+                  <input id="email" name="email" type="email" required placeholder="${placeholderFor('email')}" />
+                </div>
+                <div class="field">
+                  <label for="business">${labelFor('business')}</label>
+                  <input id="business" name="business" type="text" placeholder="${placeholderFor('business')}" />
+                </div>
+                <div class="field">
+                  <label for="budget">${labelFor('budget')}</label>
+                  <select id="budget" name="budget">
+                    <option>${budgetOptions()[0]}</option>
+                    <option>${budgetOptions()[1]}</option>
+                    <option>${budgetOptions()[2]}</option>
+                    <option>${budgetOptions()[3]}</option>
+                  </select>
+                </div>
+                <div class="field" style="grid-column:1 / -1;">
+                  <label for="projectType">${labelFor('projectType')}</label>
+                  <input id="projectType" name="projectType" type="text" placeholder="${placeholderFor('projectType')}" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="message">${labelFor('message')}</label>
+                <textarea id="message" name="message" placeholder="${placeholderFor('message')}"></textarea>
+              </div>
+              <button class="button primary" type="submit">${t('nav.quote')}</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function labelFor(field) {
+      const labels = {
+        en: { name: 'Name', email: 'Email', business: 'Business name', budget: 'Budget', projectType: 'Project type', message: 'Message' },
+        es: { name: 'Nombre', email: 'Correo electrónico', business: 'Nombre del negocio', budget: 'Presupuesto', projectType: 'Tipo de proyecto', message: 'Mensaje' },
+        ca: { name: 'Nom', email: 'Correu electrònic', business: 'Nom del negoci', budget: 'Pressupost', projectType: 'Tipus de projecte', message: 'Missatge' },
+        fr: { name: 'Nom', email: 'E-mail', business: 'Nom de l’entreprise', budget: 'Budget', projectType: 'Type de projet', message: 'Message' }
+      };
+      return labels[currentLang][field];
+    }
+    function placeholderFor(field) {
+      const ph = {
+        en: { name: 'Your name', email: 'you@company.com', business: 'Studio / company name', budget: 'Select a budget', projectType: 'Website, redesign, maintenance...', message: 'Tell me about your goals, timeline, and style.' },
+        es: { name: 'Tu nombre', email: 'tu@empresa.com', business: 'Nombre del estudio / empresa', budget: 'Selecciona un presupuesto', projectType: 'Web, rediseño, mantenimiento...', message: 'Cuéntame tus objetivos, plazos y estilo.' },
+        ca: { name: 'El teu nom', email: 'tu@empresa.com', business: 'Nom de l’estudi / empresa', budget: 'Selecciona un pressupost', projectType: 'Web, redisseny, manteniment...', message: 'Explica’m els teus objectius, terminis i estil.' },
+        fr: { name: 'Votre nom', email: 'vous@entreprise.com', business: 'Nom du studio / de l’entreprise', budget: 'Choisissez un budget', projectType: 'Site, refonte, maintenance...', message: 'Parlez-moi de vos objectifs, délais et style.' }
+      };
+      return ph[currentLang][field];
+    }
+    function budgetOptions() {
+      return {
+        en: ['Budget', 'Up to €200', '€200-€500', '€500+'],
+        es: ['Presupuesto', 'Hasta 200 €', '200 € - 500 €', '500 €+'],
+        ca: ['Pressupost', 'Fins a 200 €', '200 € - 500 €', '500 €+'],
+        fr: ['Budget', 'Jusqu’à 200 €', '200 € - 500 €', '500 €+']
+      }[currentLang];
+    }
+
+    function renderRoute() {
+      document.documentElement.lang = currentLang;
+      const meta = t('meta');
+      document.title = meta.title;
+      document.querySelector('meta[name="description"]').setAttribute('content', meta.description);
+      currentRoute = getRoute();
+      if (currentRoute === 'home') renderHome();
+      else if (currentRoute === 'contact') renderSimplePage('contact');
+      else if (currentRoute === 'services') renderSimplePage('services');
+      else if (currentRoute === 'pricing') renderSimplePage('pricing');
+      else if (currentRoute === 'about') renderSimplePage('about');
+      else if (currentRoute === 'faq') renderSimplePage('faq');
+      else if (currentRoute === 'portfolio') renderPortfolioPage();
+      else if (currentRoute === 'legal') renderSimplePage('legal');
+      else if (currentRoute === 'privacy') renderSimplePage('privacy');
+      else if (currentRoute === 'portfolio') renderHome();
+      else renderHome();
+      renderHeader();
+      navToggle.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('open');
+      const activeLinks = document.querySelectorAll('.nav-link');
+      activeLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#/${currentRoute}`));
+      // ensure contact form on contact page has correct labels
+    }
+
+    navToggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    langButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        localStorage.setItem('lang', currentLang);
+        renderRoute();
+      });
+    });
+
+    window.addEventListener('hashchange', renderRoute);
+    window.addEventListener('load', renderRoute);
+
+    // Improve the portfolio route by keeping the homepage case-study section and jumping to it.
+    if (!location.hash) location.hash = '#/';
+  </script>
+</body>
+</html>
